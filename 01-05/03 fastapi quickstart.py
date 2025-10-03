@@ -15,4 +15,4 @@ async def shop():
 
 
 if __name__ == '__main__':
-    uvicorn.run("03 fastapi quickstart:app", port=8080, debug=True, reload=True)
+    uvicorn.run("03 fastapi quickstart:app", port=8080, reload=True)
