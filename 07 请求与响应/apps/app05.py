@@ -8,15 +8,17 @@ import os
 app05 = APIRouter()
 
 
+# 接收的是字节流的 File 对象
 @app05.post("/file")
 async def get_file(file: bytes = File()):
-    # 适合小文件上传
+    # 适合小文件上传，内存中读取
     print("file", file)
     return {
         "file": len(file)
     }
 
 
+# 上传多个文件
 @app05.post("/files")
 async def get_files(files: List[bytes] = File()):
     # 适合小文件上传
@@ -28,9 +30,9 @@ async def get_files(files: List[bytes] = File()):
     }
 
 
+# 常用，适合大文件上传
 @app05.post("/uploadFile")
 async def get_file(file: UploadFile):
-    # 适合小文件上传
     print("file", file)
 
     path = os.path.join("imgs", file.filename)
@@ -44,9 +46,9 @@ async def get_file(file: UploadFile):
     }
 
 
+# 常用，适合大文件上传，上传多个文件
 @app05.post("/uploadFiles")
 async def getUploadFiles(files: List[UploadFile]):
-    # 适合小文件上传
     print("file", files)
 
     return {

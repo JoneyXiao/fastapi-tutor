@@ -337,7 +337,7 @@ def get_user(user_id):
     return {"user_id": user_id}
 ```
 
-路径参数 `user_id` 的值将作为参数 `user_id` 传递给你的函数。
+路径参数 `user_id` 的值将作为参数 `user_id` 传递给你的函数，动态路由。
 
 #### （2）有类型的路径参数
 
